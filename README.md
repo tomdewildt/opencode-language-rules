@@ -41,7 +41,7 @@ List the plugin last, so its block comes after other plugins' notes:
 
 ### Rules Documents
 
-Each `*.md` file in the directory is one document, shown to the model as `# <Name> rules` (`python.md` → `# Python rules`). `paths` takes [`.gitignore` patterns](https://git-scm.com/docs/gitignore#_pattern_format) relative to the project, braces included. A document without `paths` is skipped.
+Each Markdown file in the directory is one document. Its `paths` take [.gitignore patterns](https://git-scm.com/docs/gitignore#_pattern_format) relative to the project, braces included. A document without them is skipped.
 
 ```markdown
 ---
@@ -63,11 +63,21 @@ New documents and `paths` changes apply after a restart; content changes apply o
 
 The hooks depend on each other: without `context` the rules never reach the model, without `read` and `edit` nothing activates.
 
+Each active document goes into the system prompt in its own block:
+
+```
+<language-rules hook="tomdewildt.language-rules" rules="/Users/you/.config/opencode/rules/python.md">
+# Python Rules
+
+- Use pytest, with fakes over mocks.
+</language-rules>
+```
+
 When an edit activates a document, the tool result gets:
 
 ```
-<language-rules hook="tomdewildt.language-rules" file="src/app.py" rules="python">
-The python rules were added to your instructions. Check this edit against them.
+<language-rules hook="tomdewildt.language-rules" file="src/app.py" rules="/Users/you/.config/opencode/rules/python.md">
+These rules were added to your instructions. Check this edit against them.
 </language-rules>
 ```
 
