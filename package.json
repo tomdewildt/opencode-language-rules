@@ -1,0 +1,46 @@
+{
+  "name": "@tomdewildt/opencode-language-rules",
+  "version": "0.0.0",
+  "description": "OpenCode plugin that adds a rules document to the model's instructions once the agent reads or edits a file it covers, for OpenCode v2",
+  "keywords": [
+    "language-rules",
+    "opencode",
+    "opencode-plugin"
+  ],
+  "homepage": "https://github.com/tomdewildt/opencode-language-rules",
+  "bugs": {
+    "url": "https://github.com/tomdewildt/opencode-language-rules/issues"
+  },
+  "license": "MIT",
+  "author": "Tom de Wildt",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tomdewildt/opencode-language-rules.git"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./dist/server.js"
+  },
+  "scripts": {
+    "build": "bun run build.ts",
+    "lint": "oxlint .",
+    "format": "oxfmt --check build.ts oxfmt.config.ts oxlint.config.ts src/ test/",
+    "types": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "devDependencies": {
+    "@cloudflare/oxlint-config": "^0.2.0",
+    "@opencode/plugin": "^2.0.29",
+    "@types/bun": "^1.4.3",
+    "oxfmt": "^0.73.0",
+    "oxlint": "^1.94.0",
+    "tsrs": "^7.1.0-beta.tsrs3",
+    "typescript": "^7.0.2"
+  },
+  "peerDependencies": {
+    "@opencode/plugin": ">=2.0.25"
+  }
+}
