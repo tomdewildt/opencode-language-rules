@@ -17,7 +17,11 @@ export default Plugin.define({
       return;
     }
 
-    const documents = await RulesDocuments.load(options.directory, listFiles, readText);
+    const documents = await RulesDocuments.load(
+      options.directory,
+      (directory) => readdir(directory),
+      (file) => readFile(file, "utf8"),
+    );
     const service = new OpencodeLanguageRulesService(documents);
     const registration = await registerHooks(
       DEFAULT_HOOK_DEFINITIONS,
@@ -31,11 +35,3 @@ export default Plugin.define({
     return () => registration.dispose();
   },
 });
-
-function listFiles(directory: string): Promise<Array<string>> {
-  return readdir(directory);
-}
-
-function readText(file: string): Promise<string> {
-  return readFile(file, "utf8");
-}
